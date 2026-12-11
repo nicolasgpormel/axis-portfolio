@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { simbolo } from '../brand/pormel';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const favicon = await getImage({ src: simbolo, width: 64, height: 64, format: 'png' });
+---
+
+<!doctype html>
+<html lang="es" id="inicio" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" sizes="64x64" href={favicon.src} />
+    <title>{title}</title>
+    <script is:inline>
+      // Light theme by default; dark only when the visitor chose it.
+      let theme = 'light';
+      try {
+        if (localStorage.getItem('axis-theme') === 'dark') theme = 'dark';
+      } catch {
+        // Keeps the light theme when storage is unavailable.
+      }
+      document.documentElement.dataset.theme = theme;
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

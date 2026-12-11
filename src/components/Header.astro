@@ -1,0 +1,75 @@
+---
+import Brand from './Brand.astro';
+import { navigation, portfolio } from '../content/portfolio';
+
+const isHome = Astro.url.pathname === '/';
+const hrefFor = (id: string) => `${isHome ? '' : '/'}#${id}`;
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="header-brand">
+      <Brand />
+      <span class="header-context mono"><span>Postulación a </span>{portfolio.team}</span>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      {navigation.map(({ id, label }) => <a href={hrefFor(id)}>{label}</a>)}
+    </nav>
+
+    <div class="flex items-center justify-end gap-2.5">
+      <button class="icon-button theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false" data-theme-toggle>
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+
+      <details class="mobile-menu">
+        <summary class="icon-button">
+          <span class="sr-only">Menú de navegación</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </summary>
+        <nav aria-label="Navegación principal">
+          {navigation.map(({ id, label }) => <a href={hrefFor(id)}>{label}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
+
+  if (themeButton) {
+    const isDark = () => root.dataset.theme === 'dark' || (!root.dataset.theme && darkMode.matches);
+    const syncButton = () => themeButton.setAttribute('aria-pressed', String(isDark()));
+
+    syncButton();
+    darkMode.addEventListener('change', syncButton);
+    themeButton.addEventListener('click', () => {
+      const theme = isDark() ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      syncButton();
+      try {
+        localStorage.setItem('axis-theme', theme);
+      } catch {
+        // The switch still works when storage is unavailable.
+      }
+    });
+  }
+
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+  });
+
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+  });
+</script>

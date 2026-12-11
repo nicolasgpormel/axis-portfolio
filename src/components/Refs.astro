@@ -1,0 +1,11 @@
+---
+import type { Ref } from '../content/portfolio';
+
+interface Props {
+  refs: Ref[];
+}
+
+const { refs } = Astro.props;
+---
+
+<span class="refs">{refs.map((ref) => <a href={ref.href}>{ref.label}</a>)}</span>

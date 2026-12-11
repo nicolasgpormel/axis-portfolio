@@ -1,0 +1,9 @@
+---
+interface Props {
+  direction?: 'diagonal' | 'down' | 'up' | 'left' | 'right';
+}
+
+const { direction = 'diagonal' } = Astro.props;
+---
+
+<span class:list={['arrow', `arrow--${direction}`]} aria-hidden="true"></span>

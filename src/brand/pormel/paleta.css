@@ -1,0 +1,102 @@
+/*
+ * Colores publicados en :root de https://www.pormel.net/
+ * Hoja consultada: https://www.pormel.net/_next/static/chunks/0fid1tab217xp.css
+ * El azul de las letras se tomó del PNG de cabecera /uploads/logo-st.png.
+ */
+:root {
+  --pormel-blue: #1a3a8a;
+  --pormel-magenta: #ff3d9a;
+  --pormel-orange: #ff8a4c;
+  --pormel-cyan: #15b8d8;
+  --pormel-logo-blue: #0057d6;
+
+  --pormel-ink: #f7f8fc;
+  --pormel-surface: #fff;
+  --pormel-ink-2: var(--pormel-surface);
+  --pormel-surface-2: #fbfcff;
+  --pormel-hairline: #121c3c17;
+  --pormel-hairline-2: #121c3c29;
+  --pormel-text: #0e1530;
+  --pormel-text-dim: #4b5575;
+  --pormel-text-faint: #8a93ad;
+  --pormel-navy: #0c1a52;
+
+  --pormel-grad: linear-gradient(100deg, var(--pormel-blue) 0%, var(--pormel-magenta) 52%, var(--pormel-orange) 100%);
+  --pormel-grad-soft: linear-gradient(100deg, var(--pormel-blue), var(--pormel-cyan) 35%, var(--pormel-magenta) 70%, var(--pormel-orange));
+
+  /* Tonos auxiliares de la hoja pública. El sufijo indica la opacidad en porcentaje. */
+  --pormel-shadow-05: #121c3c0d;
+  --pormel-shadow-06: #121c3c0f;
+  --pormel-shadow-07: #121c3c12;
+  --pormel-shadow-10: #121c3c1a;
+  --pormel-shadow-12: #121c3c1f;
+  --pormel-shadow-22: #121c3c38;
+  --pormel-shadow-28: #121c3c47;
+  --pormel-shadow-40: #121c3c66;
+  --pormel-shadow-45: #121c3c73;
+  --pormel-blue-glow: #1340be59;
+  --pormel-overlay-45: #0e153073;
+  --pormel-overlay-55: #0e15308c;
+  --pormel-black: #000;
+  --pormel-black-15: #00000026;
+  --pormel-transparent: #0000;
+
+  --pormel-white-07: #ffffff12;
+  --pormel-white-08: #ffffff14;
+  --pormel-white-10: #ffffff1a;
+  --pormel-white-13: #ffffff21;
+  --pormel-white-14: #ffffff24;
+  --pormel-white-15: #ffffff26;
+  --pormel-white-18: #ffffff2e;
+  --pormel-white-20: #fff3;
+  --pormel-white-24: #ffffff3d;
+  --pormel-white-30: #ffffff4d;
+  --pormel-white-35: #ffffff59;
+  --pormel-white-40: #fff6;
+  --pormel-white-45: #ffffff73;
+  --pormel-white-50: #ffffff80;
+  --pormel-white-55: #ffffff8c;
+  --pormel-white-60: #fff9; /* También escrito rgba(255,255,255,0.6) en origen. */
+  --pormel-white-68: #ffffffad;
+  --pormel-white-72: #ffffffb8;
+  --pormel-white-80: #fffc;
+  --pormel-white-85: #ffffffd9;
+  --pormel-white-90: #ffffffe6;
+  --pormel-white-97: #fffffff7;
+
+  /* Colores específicos del carrusel de clientes y del formulario de contacto. */
+  --pormel-client-bg: #0a1f44;
+  --pormel-client-teal-90: #1de9b6e6;
+  --pormel-client-teal-40: #1de9b666;
+  --pormel-client-teal-35: #1de9b659;
+  --pormel-error-text: #ffd9d9;
+  --pormel-error-red-10: #dc3c3c1a;
+  --pormel-error-red-35: #dc3c3c59;
+
+  /* Aplicación de la paleta al portfolio. El tema oscuro se deriva de estos colores. */
+  --paper: light-dark(var(--pormel-ink), var(--pormel-text));
+  --surface: light-dark(var(--pormel-surface), var(--pormel-text));
+  --ink: light-dark(var(--pormel-text), var(--pormel-surface-2));
+  --text: light-dark(var(--pormel-text-dim), var(--inverse-text));
+  --muted: light-dark(var(--pormel-text-dim), color-mix(in srgb, var(--pormel-surface) 58%, var(--pormel-text-faint)));
+  --line: light-dark(var(--pormel-hairline-2), var(--pormel-white-20));
+  --wash: light-dark(color-mix(in srgb, var(--pormel-blue) 5%, var(--pormel-ink)), var(--inverse-raised));
+  --accent: light-dark(var(--pormel-blue), var(--pormel-cyan));
+  --on-accent: light-dark(var(--pormel-surface), var(--pormel-text));
+  --accent-hover: light-dark(var(--pormel-logo-blue), color-mix(in srgb, var(--pormel-cyan) 72%, var(--pormel-surface)));
+  --focus: light-dark(var(--pormel-logo-blue), var(--pormel-cyan));
+  --logo-ink: light-dark(var(--pormel-logo-blue), var(--pormel-surface));
+
+  --inverse-text: color-mix(in srgb, var(--pormel-surface) 82%, var(--pormel-navy));
+  --inverse-raised: color-mix(in srgb, var(--pormel-blue) 32%, var(--pormel-navy));
+  --inverse-selected: color-mix(in srgb, var(--pormel-cyan) 16%, var(--inverse-raised));
+  --hero-material: var(--pormel-grad-soft);
+  --art-guide: var(--pormel-white-50);
+
+  --diagram-line: var(--line);
+  --diagram-grid: light-dark(var(--pormel-hairline), var(--pormel-white-08));
+  --diagram-bg: light-dark(color-mix(in srgb, var(--pormel-cyan) 4%, var(--pormel-ink)), var(--pormel-navy));
+  --diagram-ink: light-dark(var(--pormel-blue), var(--pormel-ink));
+  --diagram-connector: light-dark(var(--pormel-text-dim), var(--pormel-text-faint));
+}
+

@@ -1,0 +1,10 @@
+---
+// Renders copy from src/content with **fragments** marked as <strong>.
+interface Props {
+  text: string;
+}
+
+const parts = Astro.props.text.split('**');
+---
+
+{parts.map((part, index) => (index % 2 === 1 ? <strong>{part}</strong> : part))}

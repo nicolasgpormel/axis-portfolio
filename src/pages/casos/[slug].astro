@@ -1,0 +1,6 @@
+﻿---
+export function getStaticPaths() {
+  return ['flujo-legible', 'visibilidad-operativa'].map(slug => ({ params: { slug } }));
+}
+return Astro.redirect('/#contribuciones');
+---

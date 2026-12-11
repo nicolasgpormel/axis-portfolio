@@ -1,0 +1,37 @@
+---
+import type { CaseStudy } from '../content/portfolio';
+
+interface Props {
+  diagram: CaseStudy['diagram'];
+}
+
+const { diagram } = Astro.props;
+---
+
+<figure class:list={['case-diagram', `case-diagram--${diagram.kind}`]}>
+  <figcaption class="diagram-caption mono">
+    <span class="diagram-marker" aria-hidden="true"></span>
+    {diagram.title}
+    <span class="sr-only">. {diagram.description}</span>
+  </figcaption>
+  {
+    diagram.kind === 'flow' ? (
+      <ol class="flow-graph" aria-hidden="true">
+        {diagram.nodes.map((label, index) => (
+          <li class:list={{ 'flow-node--key': index === 1 }}>
+            <span class="flow-node-dot"></span>
+            {label}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <div class="signal-graph" aria-hidden="true">
+        <ul>
+          {diagram.nodes.map((label) => <li>{label}</li>)}
+        </ul>
+        <span class="signal-connector"></span>
+        <span class="signal-destination"><span></span>{diagram.destination}</span>
+      </div>
+    )
+  }
+</figure>

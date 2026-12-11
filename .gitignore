@@ -1,0 +1,10 @@
+# Dependencias y artefactos
+node_modules/
+.astro/
+dist/
+
+# Material interno de la candidatura: no se publica
+docs/
+capturas/
+/*.md
+!/README.md

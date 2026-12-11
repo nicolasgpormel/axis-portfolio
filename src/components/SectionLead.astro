@@ -1,0 +1,19 @@
+---
+interface Props {
+  id: string;
+  label?: string;
+  title: string;
+  description?: string;
+  class?: string;
+}
+
+const { id, label, title, description, class: className } = Astro.props;
+---
+
+<div class:list={['section-lead', className]}>
+  <div>
+    {label && <p class="eyebrow">{label}</p>}
+    <h2 class="display-title" id={id}>{title}</h2>
+  </div>
+  {description && <p class="lead-description">{description}</p>}
+</div>

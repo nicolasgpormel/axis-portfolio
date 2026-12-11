@@ -1,0 +1,19 @@
+---
+import { getImage } from 'astro:assets';
+import { firmaHorizontal, logotipo } from '../brand/pormel';
+import { portfolio } from '../content/portfolio';
+
+interface Props {
+  signature?: boolean;
+}
+
+const { signature = false } = Astro.props;
+const source = signature ? firmaHorizontal : logotipo;
+// The logo is used as a mask so it takes the color of the active theme.
+const image = await getImage({ src: source, width: signature ? 656 : 528, format: 'png' });
+const ratio = `${source.width} / ${source.height}`;
+---
+
+<a class:list={['brand', { 'brand--signature': signature }]} href="/" aria-label={`Pormel · Inicio de la postulación a ${portfolio.team}`}>
+  <span class="brand-mark" aria-hidden="true" style={`--logo: url('${image.src}'); aspect-ratio: ${ratio};`}></span>
+</a>

@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import artwork from '../assets/sistema-en-capas.webp';
+import Arrow from '../components/Arrow.astro';
+import Refs from '../components/Refs.astro';
+import Rich from '../components/Rich.astro';
+import Layout from '../layouts/Layout.astro';
+import { portfolio as p, type Status } from '../content/portfolio';
+import '../styles/home.css';
+
+const { table, badge } = p.contributions;
+const { mcp, ai } = p.initiatives;
+const statusClass = (status: Status) => ['status', { 'status--proposal': status === 'Propuesta' }];
+---
+<Layout title={`${p.name} · Postulación a Axis`} description={p.description}>
+  <section id="perfil" aria-labelledby="nombre" class="wrap hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span></span>Sobre mí</p>
+        <h1 id="nombre"><span>Nicolás</span><span>García<span class="hero-period">.</span></span></h1>
+        <p class="role">{p.role}</p>
+        <p class="hero-thesis">{p.hero.thesis}</p>
+        <p class="hero-intro"><Rich text={p.hero.description} /></p>
+        <a class="action" href="#contribuciones">Ver contribuciones <Arrow direction="down" /></a>
+      </div>
+      <div class="hero-image"><Image src={artwork} alt={p.hero.imageAlt} widths={[440, 880, 1448]} sizes="(max-width:767px) 100vw, 45vw" format="webp" priority /></div>
+    </div>
+    <ul class="proof-grid" aria-label="En síntesis">
+      {p.highlights.map((h, i) => (
+        <li><a href={h.href}>
+          <span class="eyebrow">0{i + 1} · {h.label}</span>
+          <strong>{h.title}</strong>
+          <Arrow direction="down" />
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="motivacion" aria-labelledby="motivo" class="profile-band">
+    <div class="wrap chapter">
+      <div class="section-head">
+        <h2 class="display-title" id="motivo">Por qué Axis</h2>
+        <p class="statement"><Rich text={p.motivation.statement} /></p>
+      </div>
+      <ol class="reasons">
+        {p.motivation.points.map((m, i) => (
+          <li><span class="mono">0{i + 1}</span><h3>{m.title}</h3><p><Rich text={m.text} /></p>{m.items && <ul class="case-points">{m.items.map(item => <li><Rich text={item} /></li>)}</ul>}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="contribuciones" class="wrap chapter" aria-labelledby="aportes">
+    <div class="section-head">
+      <h2 class="display-title" id="aportes">Contribuciones a Axis</h2>
+      <p class="section-lead"><Rich text={p.contributions.intro} /></p>
+    </div>
+
+    <div class="method">
+      <h3 class="eyebrow" id="metodo">De un problema en un proyecto a una mejora en Axis</h3>
+      <ol class="method-steps" aria-labelledby="metodo">
+        {p.contributions.method.map((s, i) => (
+          <li><span class="mono">0{i + 1}</span><strong>{s.title}</strong><p>{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+
+    <article id={table.id} class="case case--feature" aria-labelledby="table-title">
+      <div class="case-intro">
+        <p class="eyebrow">{table.eyebrow}</p>
+        <h3 id="table-title">{table.title}</h3>
+        <p class="case-summary"><Rich text={table.summary} /></p>
+        <figure class="engine-diagram">
+          <figcaption class="mono">Una API pública, dos motores internos</figcaption>
+          <div class="engine-root">Table · API pública</div>
+          <ul class="engine-branches">
+            {table.engines.map(e => <li class:list={{ 'engine--key': e.key }}><strong>{e.title}</strong><span>{e.engine}</span></li>)}
+          </ul>
+        </figure>
+      </div>
+      <div class="case-body">
+        <ol class="case-steps">
+          {table.steps.map(s => <li><h4 class="mono">{s.label}</h4><p><Rich text={s.text} /></p></li>)}
+        </ol>
+        <div class="criteria">
+          <span class="mono">Criterios de aceptación</span>
+          <ul class="chips">{table.criteria.map(c => <li>{c}</li>)}</ul>
+        </div>
+        <div class="case-meta"><span class:list={statusClass(table.status)}>{table.status}</span><Refs refs={table.refs} /></div>
+      </div>
+    </article>
+
+    <article id={badge.id} class="case case--secondary" aria-labelledby="badge-title">
+      <div class="case-intro">
+        <p class="eyebrow">{badge.eyebrow}</p>
+        <h3 id="badge-title">{badge.title}</h3>
+        <p class="case-summary"><Rich text={badge.summary} /></p>
+        <ul class="case-points">{badge.points.map(pt => <li><Rich text={pt} /></li>)}</ul>
+        <div class="case-meta"><span class:list={statusClass(badge.status)}>{badge.status}</span><Refs refs={badge.refs} /></div>
+      </div>
+      <figure class="badge-demo">
+        <figcaption class="mono">Misma API, dos formas de definir el color</figcaption>
+        <div class="badge-samples">
+          <span><span class="demo-badge demo-badge--preset">Preset semántico</span><code>color</code></span>
+          <span><span class="demo-badge demo-badge--tokens"><i aria-hidden="true"></i>Tokens propios</span><code>colorTokens</code></span>
+        </div>
+        <p class="mono precedence-label">Orden de precedencia</p>
+        <ol class="precedence">{badge.precedence.map(token => <li><code>{token}</code></li>)}</ol>
+      </figure>
+    </article>
+
+    <div class="more">
+      <h3 class="eyebrow" id="mas-contribuciones">Más contribuciones</h3>
+      <ul class="ledger" aria-labelledby="mas-contribuciones">
+        {p.contributions.more.map(c => (
+          <li>
+            <span class="ledger-area mono">{c.area}</span>
+            <div><h4>{c.title}</h4><p>{c.text}</p></div>
+            <div class="ledger-meta"><span class:list={statusClass(c.status)}>{c.status}</span><Refs refs={c.refs} /></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="iniciativas" class="profile-band" aria-labelledby="proyectos"><div class="wrap chapter">
+    <div class="section-head">
+      <h2 class="display-title" id="proyectos">Iniciativas transversales</h2>
+      <p class="section-lead"><Rich text={p.initiatives.intro} /></p>
+    </div>
+
+    <article id={mcp.id} class="initiative-feature" aria-labelledby="mcp-title">
+      <div>
+        <p class="eyebrow eyebrow--accent">{mcp.status}</p>
+        <h3 id="mcp-title">{mcp.title}</h3>
+        <p class="case-summary"><Rich text={mcp.lead} /></p>
+        <p class="initiative-text"><Rich text={mcp.text} /></p>
+        <ul class="outcomes">{mcp.outcomes.map(o => <li>{o}</li>)}</ul>
+      </div>
+      <figure class="mcp-diagram">
+        <figcaption class="mono">Contexto disponible para los agentes</figcaption>
+        <ol class="mcp-flow">{mcp.flow.map((node, i) => <li class:list={{ 'mcp-node--key': i === 1 }}>{node}</li>)}</ol>
+        <ul class="chips">{mcp.capabilities.map(c => <li>{c}</li>)}</ul>
+      </figure>
+    </article>
+
+    <div class="initiative-pair">
+      {p.initiatives.others.map(i => (
+        <article>
+          <p class="eyebrow">{i.status}</p>
+          <h3>{i.title}</h3>
+          <p><Rich text={i.text} /></p>
+          <Refs refs={i.refs} />
+        </article>
+      ))}
+    </div>
+
+    <article id={ai.id} class="ai-band" aria-labelledby="ia-title">
+      <div>
+        <p class="eyebrow">{ai.eyebrow}</p>
+        <h3 id="ia-title">{ai.title}</h3>
+        <p><Rich text={ai.lead} /></p>
+      </div>
+      <ul class="ai-list">{ai.items.map(item => <li>{item}</li>)}</ul>
+    </article>
+  </div></section>
+
+  <section id="enfoque" class="approach-band" aria-labelledby="trabajo"><div class="wrap chapter chapter-split">
+    <div>
+      <h2 class="display-title" id="trabajo">Cómo trabajo</h2>
+      <p class="approach-lead">{p.approach.lead}</p>
+    </div>
+    <ol class="principles">
+      {p.approach.principles.map((item, i) => (
+        <li>
+          <h3><span class="mono">0{i + 1}</span>{item.title}</h3>
+          <div>
+            <p><Rich text={item.text} /></p>
+            <p class="evidence mono">
+              <span>Ejemplo:</span>
+              {item.evidence.href ? <a href={item.evidence.href}>{item.evidence.label}</a> : item.evidence.label}
+              {item.refs && <Refs refs={item.refs} />}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div></section>
+
+  <section id="trayectoria" class="wrap chapter" aria-labelledby="recorrido">
+    <h2 class="display-title" id="recorrido">Trayectoria y competencias</h2>
+    <div class="career-grid">
+      <ol class="timeline">
+        {p.career.map(e => (
+          <li class:list={{ 'timeline-next': e.next }}>
+            {e.period && <p class="timeline-period mono">{e.period}</p>}
+            <h3>{e.title}</h3>
+            <p><Rich text={e.text} /></p>
+            {e.groups && <dl class="timeline-groups">{e.groups.map(g => <div><dt class="mono">{g.label}</dt><dd><ul class="chips">{g.items.map(item => <li>{item}</li>)}</ul></dd></div>)}</dl>}
+            {e.items && <ul class="timeline-items">{e.items.map(item => <li><Rich text={item} /></li>)}</ul>}
+          </li>
+        ))}
+      </ol>
+      <div class="skill-groups">
+        {p.skills.map(s => (
+          <div>
+            <h3>{s.title}</h3>
+            <ul class="chips">{s.items.map(item => <li>{item}</li>)}</ul>
+            {s.exploring && <p class="exploring mono">En investigación: {s.exploring.join(' · ')}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

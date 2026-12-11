@@ -1,0 +1,15 @@
+---
+import Arrow from './Arrow.astro';
+import Brand from './Brand.astro';
+import { portfolio } from '../content/portfolio';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-identity">
+      <Brand signature />
+      <span>{portfolio.name} · Portfolio interno</span>
+    </div>
+    <a class="text-link" href="#inicio">Volver arriba <Arrow direction="up" /></a>
+  </div>
+</footer>

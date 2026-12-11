@@ -1,0 +1,23 @@
+---
+import type { CaseStudy } from '../content/portfolio';
+import Arrow from './Arrow.astro';
+import CaseDiagram from './CaseDiagram.astro';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+---
+
+<article class="case-card">
+  <CaseDiagram diagram={study.diagram} />
+  <div class="case-copy flex items-start justify-between">
+    <div class="min-w-0">
+      <p class="eyebrow">{study.discipline}</p>
+      <h3><a class="case-link" href={`/casos/${study.slug}/`}>{study.title}</a></h3>
+      <p class="case-summary">{study.summary}</p>
+    </div>
+    <span class="case-arrow" aria-hidden="true"><Arrow /></span>
+  </div>
+</article>
